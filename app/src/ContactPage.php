@@ -9,11 +9,11 @@ namespace {
 	use SilverStripe\Forms\GridField\GridFieldDataColumns;
 	use SilverStripe\Forms\GridField\GridFieldEditButton;
 	use SilverStripe\Forms\HTMLEditor\HtmlEditorField;
+	use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 	use SilverStripe\Forms\EmailField;
 	use SilverStripe\Forms\Form;
 	use SilverStripe\Forms\FormAction;
 	use SilverStripe\Forms\FieldList;
-	use SilverStripe\Forms\RequiredFields;
 	use SilverStripe\Forms\TextField;
 	use SilverStripe\Forms\TextareaField;
 
@@ -72,6 +72,9 @@ namespace {
 			// Create a tab named "Enquiries" and add our field to it
 			$fields->addFieldToTab('Root.Enquiries', $contactFormEnquiriesGridField);
 
+			// Remove auto-scaffolded has_many tabs
+			$fields->removeFieldsFromTab('Root', ['ContactFormSubmissions']);
+
 			return $fields;
 		}
 	}
@@ -108,7 +111,7 @@ namespace {
 			);
 
 			// Create Validators
-			$validator = new RequiredFields('Name', 'Email', 'Message');
+			$validator = new RequiredFieldsValidator('Name', 'Email', 'Message');
 
 			// Set up the form
 			$form = new Form($this, 'ContactForm', $fields, $actions, $validator);

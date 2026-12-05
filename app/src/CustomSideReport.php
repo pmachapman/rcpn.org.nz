@@ -5,7 +5,7 @@ namespace {
 	use SilverStripe\Forms\DateField;
 	use SilverStripe\Forms\DropdownField;
 	use SilverStripe\Forms\FieldList;
-	use SilverStripe\ORM\ArrayList;
+	use SilverStripe\Model\List\ArrayList;
 	use SilverStripe\ORM\DataObject;
 	use SilverStripe\ORM\FieldType\DBDate;
 	use SilverStripe\ORM\Queries\SQLSelect;

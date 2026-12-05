@@ -2,10 +2,9 @@
 
 namespace {
 
-	use SilverStripe\ORM\ArrayList;
-	use SilverStripe\ORM\DataObject;
+	use SilverStripe\Model\ArrayData;
+	use SilverStripe\Model\List\ArrayList;
 	use SilverStripe\ORM\DB;
-	use SilverStripe\View\ArrayData;
 
 	class BookingCalendarPage extends Page
 	{
@@ -54,7 +53,7 @@ namespace {
 
 		public function GetCalendarPage()
 		{
-			return DataObject::get_one(CalendarPage::class);
+			return CalendarPage::get()->setUseCache(true)->first();
 		}
 	}
 }

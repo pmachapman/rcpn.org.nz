@@ -3,7 +3,6 @@
 namespace {
 
 	use SilverStripe\CMS\Controllers\ContentController;
-    use SilverStripe\ORM\DataObject;
     
 	class PageController extends ContentController
 	{
@@ -33,13 +32,13 @@ namespace {
 
 		function ShowContactForm()
 		{
-			$get = DataObject::get_one('ContactPage');
+			$get = ContactPage::get()->setUseCache(true)->first();
 			return new ContactPageController($get);
 		}
 
 		function ShowExternalLinks()
 		{
-			$get = DataObject::get_one('HomePage');
+			$get = HomePage::get()->setUseCache(true)->first();
 			return new HomePageController($get);
 		}
 	}

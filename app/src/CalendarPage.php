@@ -9,9 +9,9 @@ namespace {
 	use SilverStripe\Forms\GridField\GridFieldDataColumns;
 	use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 	use SilverStripe\Forms\GridField\GridFieldToolbarHeader;
-	use SilverStripe\ORM\ArrayList;
+	use SilverStripe\Model\List\ArrayList;
+	use SilverStripe\Model\List\GroupedList;
 	use SilverStripe\ORM\DB;
-	use SilverStripe\ORM\GroupedList;
 	use Symbiote\GridFieldExtensions\GridFieldAddNewInlineButton;
 	use Symbiote\GridFieldExtensions\GridFieldEditableColumns;
 	use Symbiote\GridFieldExtensions\GridFieldTitleHeader;
@@ -72,6 +72,9 @@ namespace {
 
 			// Create a tab named "Locations" and add our field to it
 			$fields->addFieldToTab('Root.Locations', $locationsGridField);
+
+			// Remove auto-scaffolded has_many tabs
+			$fields->removeFieldsFromTab('Root', ['CalendarEvents', 'CalendarLocations']);
 
 			return $fields;
 		}
